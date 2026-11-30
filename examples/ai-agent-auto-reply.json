@@ -8,7 +8,7 @@
       },
       "id": "a1b2c3d4-0001-4000-8000-000000000001",
       "name": "TimelinesAI Trigger",
-      "type": "@timelinesai/n8n-nodes-timelinesai.timelinesAiTrigger",
+      "type": "@timelines-ai/n8n-nodes-timelinesai.timelinesAiTrigger",
       "typeVersion": 1,
       "position": [0, 0],
       "webhookId": "a1b2c3d4-0001-4000-8000-0000000000aa",
@@ -61,7 +61,7 @@
       },
       "id": "a1b2c3d4-0001-4000-8000-000000000004",
       "name": "Chat history",
-      "type": "@timelinesai/n8n-nodes-timelinesai.timelinesAiTool",
+      "type": "@timelines-ai/n8n-nodes-timelinesai.timelinesAiTool",
       "typeVersion": 1,
       "position": [380, 220],
       "credentials": {
@@ -83,7 +83,7 @@
       },
       "id": "a1b2c3d4-0001-4000-8000-000000000005",
       "name": "Reply in chat",
-      "type": "@timelinesai/n8n-nodes-timelinesai.timelinesAi",
+      "type": "@timelines-ai/n8n-nodes-timelinesai.timelinesAi",
       "typeVersion": 1,
       "position": [560, 0],
       "credentials": {

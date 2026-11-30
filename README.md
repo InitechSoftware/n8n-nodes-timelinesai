@@ -26,7 +26,7 @@ The package has two nodes:
 On self-hosted n8n, go to **Settings → Community Nodes → Install** and enter:
 
 ```
-@timelinesai/n8n-nodes-timelinesai
+@timelines-ai/n8n-nodes-timelinesai
 ```
 
 Once the node is verified by n8n, you can also find it by searching for "TimelinesAI" in the nodes panel.

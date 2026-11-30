@@ -36,7 +36,7 @@
       },
       "id": "b1b2c3d4-0002-4000-8000-000000000002",
       "name": "Send welcome template",
-      "type": "@timelinesai/n8n-nodes-timelinesai.timelinesAi",
+      "type": "@timelines-ai/n8n-nodes-timelinesai.timelinesAi",
       "typeVersion": 1,
       "position": [260, 0],
       "credentials": {
