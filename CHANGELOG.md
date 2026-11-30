@@ -2,6 +2,14 @@
 
 All notable changes to this package are documented in this file.
 
+## [1.0.0] - 2026-11-30
+
+First stable release, for submission to the n8n directory of verified community nodes. The nodes are the same as in 0.1.2.
+
+### Changed
+
+- README: a screenshot for each example workflow.
+
 ## [0.1.2] - 2026-11-30
 
 ### Added

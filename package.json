@@ -1,6 +1,6 @@
 {
   "name": "@timelines-ai/n8n-nodes-timelinesai",
-  "version": "0.1.2",
+  "version": "1.0.0",
   "description": "n8n nodes for TimelinesAI: WhatsApp shared inbox (QR-linked numbers) and WhatsApp Business Platform (WABA) via the TimelinesAI Public API",
   "license": "MIT",
   "homepage": "https://github.com/InitechSoftware/n8n-nodes-timelinesai#readme",
