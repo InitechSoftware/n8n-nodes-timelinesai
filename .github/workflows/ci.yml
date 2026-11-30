@@ -32,3 +32,10 @@ jobs:
 
       - name: Run build
         run: 'npm run build'
+
+      # n8n's community package scanner, run on the built package before it is published.
+      # Only the beta scanner can scan a local folder; the stable one scans published
+      # versions and runs in publish.yml. A local scan skips the provenance and source
+      # checks, which need a published package.
+      - name: Scan package (n8n scanner, beta)
+        run: 'npx --yes @n8n/scan-community-package@beta .'

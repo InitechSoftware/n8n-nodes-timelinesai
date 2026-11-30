@@ -97,3 +97,40 @@ jobs:
           npm run release
         env:
           NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+
+  scan:
+    # Runs n8n's community package scanner on the version just published, with both
+    # the stable and the beta scanner. This is the full scan n8n runs during review,
+    # including the npm provenance and attested source checks.
+    name: Scan published package (${{ matrix.scanner }})
+    needs: publish
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        scanner: [stable, beta]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 'lts/*'
+
+      - name: Scan
+        # Exit code 1 means the scan could not complete (for example, the new version
+        # has not reached the npm registry yet), so it is retried. Exit code 2 means
+        # the package failed a check, which fails the job straight away.
+        run: |
+          PACKAGE="$(node -p "require('./package.json').name")@${GITHUB_REF_NAME}"
+          for attempt in 1 2 3 4 5; do
+            code=0
+            npx --yes "@n8n/scan-community-package@${{ matrix.scanner }}" "$PACKAGE" || code=$?
+            [ "$code" -ne 1 ] && exit "$code"
+            echo "Scan incomplete (attempt $attempt), retrying in 60 s"
+            sleep 60
+          done
+          exit 1
