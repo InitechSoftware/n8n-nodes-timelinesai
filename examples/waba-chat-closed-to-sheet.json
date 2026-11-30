@@ -8,7 +8,7 @@
       },
       "id": "c1b2c3d4-0003-4000-8000-000000000001",
       "name": "TimelinesAI Trigger",
-      "type": "@timelinesai/n8n-nodes-timelinesai.timelinesAiTrigger",
+      "type": "@timelines-ai/n8n-nodes-timelinesai.timelinesAiTrigger",
       "typeVersion": 1,
       "position": [0, 0],
       "webhookId": "c1b2c3d4-0003-4000-8000-0000000000aa",

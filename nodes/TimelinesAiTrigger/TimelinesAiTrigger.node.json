@@ -1,5 +1,5 @@
 {
-	"node": "@timelinesai/n8n-nodes-timelinesai.timelinesAiTrigger",
+	"node": "@timelines-ai/n8n-nodes-timelinesai.timelinesAiTrigger",
 	"nodeVersion": "1.0",
 	"codexVersion": "1.0",
 	"categories": ["Communication"],
