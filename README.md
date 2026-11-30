@@ -125,12 +125,29 @@ Turn on **Continue On Fail** in the node settings to keep a workflow running and
 
 Import these from [`examples/`](examples/) (**Workflow menu → Import from File**), then select your credentials:
 
-| File | What it does |
-| --- | --- |
-| [`ai-agent-auto-reply.json`](examples/ai-agent-auto-reply.json) | An incoming WhatsApp message starts an AI Agent, which looks up the chat with the TimelinesAI tool, then replies in the chat. |
-| [`waba-template-from-form.json`](examples/waba-template-from-form.json) | A new lead from an n8n form gets a WABA template message, with their name filled into the template variable. |
-| [`waba-chat-closed-to-sheet.json`](examples/waba-chat-closed-to-sheet.json) | Each closed WABA chat is appended to a Google Sheet. |
-| [`account-disconnected-alert.json`](examples/account-disconnected-alert.json) | A WhatsApp account disconnecting posts an alert to Slack. |
+### AI Agent auto-reply
+
+[`ai-agent-auto-reply.json`](examples/ai-agent-auto-reply.json): an incoming WhatsApp message starts an AI Agent, which reads the chat history with the TimelinesAI tool, then replies in the chat.
+
+![AI Agent auto-reply workflow](https://raw.githubusercontent.com/InitechSoftware/n8n-nodes-timelinesai/main/images/examples/ai-agent-auto-reply.png)
+
+### WABA template for new form leads
+
+[`waba-template-from-form.json`](examples/waba-template-from-form.json): a new lead from an n8n form gets a WABA template message, with their name filled into the template variable.
+
+![WABA template for form leads workflow](https://raw.githubusercontent.com/InitechSoftware/n8n-nodes-timelinesai/main/images/examples/waba-template-from-form.png)
+
+### Log closed WABA chats to Google Sheets
+
+[`waba-chat-closed-to-sheet.json`](examples/waba-chat-closed-to-sheet.json): each closed WABA chat is looked up and appended to a Google Sheet, with the contact, phone and responsible teammate.
+
+![Closed WABA chats to Google Sheets workflow](https://raw.githubusercontent.com/InitechSoftware/n8n-nodes-timelinesai/main/images/examples/waba-chat-closed-to-sheet.png)
+
+### Slack alert when an account disconnects
+
+[`account-disconnected-alert.json`](examples/account-disconnected-alert.json): a WhatsApp account disconnecting, or its message sync being suspended, posts an alert to Slack.
+
+![Account disconnected alert workflow](https://raw.githubusercontent.com/InitechSoftware/n8n-nodes-timelinesai/main/images/examples/account-disconnected-alert.png)
 
 ## Compatibility
 
