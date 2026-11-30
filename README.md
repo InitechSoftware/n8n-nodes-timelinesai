@@ -80,7 +80,7 @@ Fields that point at a chat, a WhatsApp or WABA account, or a template can be fi
 
 **TimelinesAI Trigger** subscribes to the events you choose when the workflow is activated, and removes those subscriptions when it is deactivated. You don't copy webhook URLs into TimelinesAI yourself.
 
-- **Events:** messages (new, incoming, outgoing, reaction, delivered, read, edited, deleted), chats (new, incoming, outgoing, assigned, unassigned, renamed), calls, WhatsApp account status, and the matching WABA message, chat, account and template events.
+- **Events:** messages (new, incoming, outgoing, reaction, delivered, read, edited, deleted), chats (new, incoming, outgoing, assigned, unassigned, renamed), calls (missed, ended, recording ready, transcript ready), WhatsApp account status, and the matching WABA message, chat, account and template events.
 - **Filters:** only start the workflow for one WhatsApp account phone, or one WABA account ID. Events that don't match are acknowledged and ignored.
 - **The output** is the TimelinesAI event payload, as is.
 

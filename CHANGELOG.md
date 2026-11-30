@@ -2,6 +2,18 @@
 
 All notable changes to this package are documented in this file.
 
+## [0.1.2] - 2026-11-30
+
+### Added
+
+- **TimelinesAI Trigger**: the Call Recording Ready and Call Transcript Ready events.
+
+### Fixed
+
+- **TimelinesAI Trigger**: when activation fails, n8n now shows why. Before, it only showed "Bad request - please check your parameters". When the workspace has used all its webhooks, the message says so and explains how to free or add webhooks.
+- **TimelinesAI Trigger**: the WABA Account ID filter now reads the account from the `account` field, where WABA events carry it.
+- **Example "log closed WABA chats to Google Sheets"**: it now looks up the chat before writing the row, because the WABA Chat Closed event only carries the chat ID. Before, the Contact, Phone and Responsible columns stayed empty.
+
 ## [0.1.1] - 2026-11-30
 
 ### Changed

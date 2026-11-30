@@ -34,6 +34,8 @@ const EVENTS: Array<[name: string, value: string]> = [
 	['Incoming Call Missed', 'call:incoming:missed'],
 	['Incoming Call Ended', 'call:incoming:ended'],
 	['Outgoing Call Ended', 'call:outgoing:ended'],
+	['Call Recording Ready', 'call:recording:ready'],
+	['Call Transcript Ready', 'call:transcript:ready'],
 	['WhatsApp Account Connected', 'whatsapp:account:connected'],
 	['WhatsApp Account Disconnected', 'whatsapp:account:disconnected'],
 	['WhatsApp Message Sync Suspended', 'whatsapp:account:suspended'],
@@ -59,6 +61,29 @@ const EVENTS: Array<[name: string, value: string]> = [
 ];
 
 const digits = (value: unknown) => String(value ?? '').replace(/\D/g, '');
+
+/**
+ * The API's own explanation of a failed request. The request helper already wraps failures in a
+ * NodeApiError, and wrapping that again returns the original unchanged, so the text is read here.
+ */
+export function apiErrorMessage(error: unknown): string {
+	const err = (error ?? {}) as {
+		context?: { data?: { message?: unknown } };
+		description?: unknown;
+		message?: unknown;
+	};
+	const candidates = [err.context?.data?.message, err.description, err.message];
+	const text = candidates.find((value) => typeof value === 'string' && value.trim() !== '');
+	return (text as string | undefined)?.trim() ?? 'TimelinesAI rejected the request.';
+}
+
+/** The WABA account ID of a WABA event, wherever the event carries it. */
+export function wabaAccountIdOf(body: IDataObject): string {
+	const account = body.account as IDataObject | undefined;
+	const waba = body.waba_account as IDataObject | undefined;
+	const chat = body.chat as IDataObject | undefined;
+	return String(account?.id ?? waba?.id ?? body.waba_account_id ?? chat?.waba_account_id ?? '');
+}
 
 async function listSubscriptions(this: IHookFunctions): Promise<WebhookInfo[]> {
 	const response = (await timelinesApiRequest.call(this, 'GET', '/webhooks')) as { data?: WebhookInfo[] };
@@ -186,11 +211,19 @@ export class TimelinesAiTrigger implements INodeType {
 					} catch (error) {
 						// Roll back what this attempt created, so a failed activation leaves nothing behind.
 						for (const id of created) await deleteSubscription.call(this, id);
-						const message = (error as { message?: string }).message ?? '';
-						throw new NodeApiError(this.getNode(), error as JsonObject, {
-							message: `Could not subscribe to "${event}"`,
-							description: `${message} If the workspace has reached its webhook limit (10 by default), select fewer events or contact TimelinesAI support to raise it.`,
-						});
+						const apiMessage = apiErrorMessage(error);
+						const limitReached = /maximum number of webhooks/i.test(apiMessage);
+						throw new NodeOperationError(
+							this.getNode(),
+							limitReached
+								? 'The TimelinesAI workspace has reached its webhook limit'
+								: `Could not subscribe to the "${event}" event`,
+							{
+								description: limitReached
+									? `${apiMessage} Each selected event uses one webhook. Select fewer events, delete webhooks you no longer use in TimelinesAI, or contact TimelinesAI support to raise the limit.`
+									: apiMessage,
+							},
+						);
 					}
 				}
 
@@ -237,10 +270,7 @@ export class TimelinesAiTrigger implements INodeType {
 		}
 
 		if (filters.wabaAccountId) {
-			const waba = body.waba_account as IDataObject | undefined;
-			const chat = body.chat as IDataObject | undefined;
-			const accountId = waba?.id ?? body.waba_account_id ?? chat?.waba_account_id;
-			if (String(accountId ?? '') !== String(filters.wabaAccountId).trim()) return {};
+			if (wabaAccountIdOf(body) !== String(filters.wabaAccountId).trim()) return {};
 		}
 
 		return { workflowData: [this.helpers.returnJsonArray(body)] };
