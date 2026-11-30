@@ -2,6 +2,13 @@
 
 All notable changes to this package are documented in this file.
 
+## [0.1.1] - 2026-11-30
+
+### Changed
+
+- The package no longer includes the TypeScript build cache file (`tsconfig.tsbuildinfo`). The nodes are unchanged.
+- Published through npm trusted publishing from GitHub Actions, with no stored npm token.
+
 ## [0.1.0] - 2026-11-30
 
 First version of the TimelinesAI nodes for n8n.

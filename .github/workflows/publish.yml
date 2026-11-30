@@ -120,10 +120,25 @@ jobs:
         with:
           node-version: 'lts/*'
 
+      - name: Wait for the version on npm
+        # npm processes a new version for a few minutes before it can be downloaded.
+        # The scanner reports a version it can't find as a failed package, so wait first.
+        run: |
+          PACKAGE="$(node -p "require('./package.json').name")@${GITHUB_REF_NAME}"
+          for attempt in $(seq 1 30); do
+            if [ "$(npm view "$PACKAGE" version 2>/dev/null)" = "${GITHUB_REF_NAME}" ]; then
+              echo "$PACKAGE is on npm"
+              exit 0
+            fi
+            echo "$PACKAGE is not on npm yet (attempt $attempt), checking again in 30 s"
+            sleep 30
+          done
+          echo "$PACKAGE did not appear on npm within 15 minutes"
+          exit 1
+
       - name: Scan
-        # Exit code 1 means the scan could not complete (for example, the new version
-        # has not reached the npm registry yet), so it is retried. Exit code 2 means
-        # the package failed a check, which fails the job straight away.
+        # Exit code 1 means the scan could not complete, so it is retried. Exit code 2
+        # means the package failed a check, which fails the job straight away.
         run: |
           PACKAGE="$(node -p "require('./package.json').name")@${GITHUB_REF_NAME}"
           for attempt in 1 2 3 4 5; do
