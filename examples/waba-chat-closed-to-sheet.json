@@ -18,6 +18,23 @@
     },
     {
       "parameters": {
+        "resource": "wabaChat",
+        "operation": "get",
+        "wabaChat": { "__rl": true, "mode": "id", "value": "={{ $json.chat.id }}" },
+        "simplify": true
+      },
+      "id": "c1b2c3d4-0003-4000-8000-000000000003",
+      "name": "Get chat details",
+      "type": "@timelines-ai/n8n-nodes-timelinesai.timelinesAi",
+      "typeVersion": 1,
+      "position": [260, 0],
+      "credentials": {
+        "timelinesAiApi": { "id": "", "name": "TimelinesAI account" }
+      },
+      "notes": "The WABA Chat Closed event only carries the chat ID and the WABA account. This step looks up the contact's name and phone, and the responsible teammate."
+    },
+    {
+      "parameters": {
         "operation": "append",
         "documentId": { "__rl": true, "mode": "list", "value": "" },
         "sheetName": { "__rl": true, "mode": "list", "value": "" },
@@ -25,10 +42,10 @@
           "mappingMode": "defineBelow",
           "value": {
             "Closed at": "={{ $now.toISO() }}",
-            "Chat ID": "={{ $json.chat?.chat_id ?? $json.chat?.id ?? '' }}",
-            "Contact": "={{ $json.chat?.full_name ?? $json.chat?.name ?? '' }}",
-            "Phone": "={{ $json.chat?.phone ?? '' }}",
-            "Responsible": "={{ $json.chat?.responsible_email ?? '' }}"
+            "Chat ID": "={{ $json.id }}",
+            "Contact": "={{ $json.name }}",
+            "Phone": "={{ $json.phone ?? '' }}",
+            "Responsible": "={{ $json.responsible_email ?? '' }}"
           },
           "matchingColumns": [],
           "schema": [
@@ -45,7 +62,7 @@
       "name": "Append to sheet",
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.5,
-      "position": [260, 0],
+      "position": [520, 0],
       "credentials": {
         "googleSheetsOAuth2Api": { "id": "", "name": "Google Sheets account" }
       },
@@ -53,7 +70,8 @@
     }
   ],
   "connections": {
-    "TimelinesAI Trigger": { "main": [[{ "node": "Append to sheet", "type": "main", "index": 0 }]] }
+    "TimelinesAI Trigger": { "main": [[{ "node": "Get chat details", "type": "main", "index": 0 }]] },
+    "Get chat details": { "main": [[{ "node": "Append to sheet", "type": "main", "index": 0 }]] }
   },
   "settings": { "executionOrder": "v1" },
   "meta": { "templateCredsSetupCompleted": false }
